@@ -44,7 +44,7 @@ export async function POST(req, { params }) {
             userid,
             {
                 $push: { orders: order._id }, // User ke orders array mein add karega
-                $set: { cart: [] }           // Order hone ke baad cart khali kar dega
+                // Order hone ke baad cart khali kar dega
             },
             { new: true }
         );

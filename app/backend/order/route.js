@@ -127,7 +127,7 @@ export async function POST(req) {
         if (paymentMethod === "COD") {
             await Restaurant.findByIdAndUpdate(userId, {
                 $push: { orders: order._id },
-                $set: { cart: [] }, // optional
+
             });
 
             console.log("✅ COD order saved to user profile");

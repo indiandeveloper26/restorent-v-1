@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ShoppingCart, Menu, X, Phone, LogOut, ClipboardList } from "lucide-react"; // ClipboardList for Orders
+import { ShoppingCart, Menu, X, LogOut, ClipboardList, User } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "../context/contextthem";
 
@@ -13,18 +13,16 @@ export default function Navbar() {
     const pathname = usePathname();
     const router = useRouter();
 
-    // Context se data nikaalein
     let { userdataaa, logout, loging, cart } = useTheme();
 
     const handleLogout = () => {
         logout();
+        setIsOpen(false);
     };
 
-    // Base navigation items
     const baseNavItems = [
         { name: "Home", href: "/pizza" },
         { name: "Menulist", href: "/menulist" },
-
         { name: "Booking", href: "/booking" },
     ];
 
@@ -57,9 +55,8 @@ export default function Navbar() {
                         </Link>
                     ))}
 
-                    {/* Login / Logout Toggle */}
                     {loging ? (
-                        <button onClick={handleLogout} className="text-[12px] font-black uppercase tracking-widest text-yellow-500 flex items-center gap-2   bg-white px-4 py-2 rounded-xl transition-transform active:scale-95">
+                        <button onClick={handleLogout} className="text-[12px] font-black uppercase tracking-widest text-yellow-500 flex items-center gap-2 bg-white px-4 py-2 rounded-xl transition-transform active:scale-95">
                             <LogOut size={14} /> Logout
                         </button>
                     ) : (
@@ -72,13 +69,22 @@ export default function Navbar() {
                 {/* Actions */}
                 <div className="flex items-center gap-3">
 
-                    {/* MY ORDERS ICON (Hats off to DarkMode) */}
                     {loging && (
-                        <Link href="/order" title="My Orders">
-                            <div className="w-10 h-10 rounded-2xl flex items-center justify-center bg-white/20 text-white hover:bg-white/30 transition-colors">
-                                <ClipboardList size={20} />
-                            </div>
-                        </Link>
+                        <div className="flex items-center gap-2">
+                            {/* MY ORDERS ICON */}
+                            <Link href="/order" title="My Orders">
+                                <div className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all ${pathname === '/order' ? 'bg-white text-yellow-500' : 'bg-white/20 text-white hover:bg-white/30'}`}>
+                                    <ClipboardList size={20} />
+                                </div>
+                            </Link>
+
+                            {/* USER PROFILE ICON */}
+                            <Link href="/user" title="My Profile">
+                                <div className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all ${pathname === '/user' ? 'bg-white text-yellow-500 shadow-md' : 'bg-white/20 text-white hover:bg-white/30'}`}>
+                                    <User size={20} />
+                                </div>
+                            </Link>
+                        </div>
                     )}
 
                     {/* Cart Icon */}
@@ -103,9 +109,9 @@ export default function Navbar() {
                 {isOpen && (
                     <>
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIsOpen(false)} className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[110]" />
-                        <motion.div initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} className="fixed inset-y-0 right-0 w-[85%] max-w-sm bg-yellow-500 z-[120] p-8 flex flex-col text-white">
+                        <motion.div initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} className="fixed inset-y-0 right-0 w-[85%] max-w-sm bg-yellow-500 z-[120] p-8 flex flex-col text-white shadow-2xl">
                             <div className="flex justify-between items-center mb-12">
-                                <span className="text-3xl font-black italic">MENU.</span>
+                                <span className="text-3xl font-black italic uppercase">MENU.</span>
                                 <button onClick={() => setIsOpen(false)} className="p-3 bg-white/20 rounded-2xl text-white"><X size={24} /></button>
                             </div>
 
@@ -115,9 +121,14 @@ export default function Navbar() {
                                 ))}
 
                                 {loging && (
-                                    <Link href="/my-orders" onClick={() => setIsOpen(false)} className="text-2xl font-black italic tracking-tighter uppercase flex items-center gap-2">
-                                        My Orders 📋
-                                    </Link>
+                                    <>
+                                        <Link href="/order" onClick={() => setIsOpen(false)} className="text-2xl font-black italic tracking-tighter uppercase flex items-center gap-2">
+                                            My Orders 📋
+                                        </Link>
+                                        <Link href="/user" onClick={() => setIsOpen(false)} className="text-2xl font-black italic tracking-tighter uppercase flex items-center gap-2">
+                                            My Profile 👤
+                                        </Link>
+                                    </>
                                 )}
 
                                 <div className="h-px bg-white/20 my-2" />

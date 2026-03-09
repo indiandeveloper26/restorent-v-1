@@ -153,7 +153,7 @@ export default function UserProfile() {
                                         <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4">
                                             <Package className="text-gray-200" size={30} />
                                         </div>
-                                        <p className="text-gray-400 font-black italic uppercase text-xs tracking-widest">No Recent Orders</p>
+                                        <p className="text-gray-400 font-black italic uppercase text-xs tracking-widest">Noo Recent Orders</p>
                                     </div>
                                 )}
                             </div>
